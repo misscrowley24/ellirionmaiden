@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ellirionmaiden.io</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font:500 17px Nunito,sans-serif;color:#f2fbff;background:linear-gradient(var(--a,#127c96),#030a24) fixed;transition:.5s;text-align:center}
+main{width:min(520px,100%)}h1{font:400 clamp(32px,9vw,54px) 'Bagel Fat One',cursive;color:#ff9fb2;margin:0 0 12px}h2{font-size:28px}
+input,button{font:800 18px Nunito,sans-serif;border-radius:40px;border:0;padding:14px 22px;width:100%;margin-top:10px}button{background:#ff9fb2;color:#1b0b2e;cursor:pointer}
+#bar{height:8px;background:#ff9fb2;border-radius:8px}li{list-style:none;background:#ffffff14;border-radius:16px;padding:12px;margin:8px 0}ul{padding:0}.big{font-size:44px;font-weight:800}small{opacity:.75}
+</style></head><body><main id="m"></main>
+<script>
+const T={p:["🦠 Plankton",20],s:["🐟 Schooler",40],r:["🐠 Rare",60],d:["🦑 Deep cut",80],k:["🦐 One in a Krillion",100]};
+const Q=[
+{q:"A food Ellie loves?",f:"Ellie always eats this in military facilities.",
+k:"kuşbaşılı kaşarlı pide=kuşbaşılı kaşarlı=kusbasi kasarli pide",
+p:"lasagna=lasagne=lazanya,salmon=somon,fried chicken=kızarmış tavuk,lahmacun",
+d:"sushi,maki,nigiri,sashimi,uramaki,california roll,mücver,lentil=mercimek=lentil soup=mercimek çorbası,midye=mussels=midye dolma,mini pizza bites=pizza bites,chips=crisps=cips,pommes=fries=french fries=patates kızartması",
+s:"sarma,dolma,yaprak sarma,pizza,manti=mantı,kayseri yağlaması=yağlama,döner=doner,iskender döner,hummus=humus,greek salad,tabbouleh,falafel,paella,risotto,pasta,ratatouille,moussaka=musakka,feta,olives=zeytin,zeytinyağlı,enginar,bruschetta,caprese,tzatziki=cacık,gazpacho",
+r:"ramen,pho,pad thai,dumplings=dumpling,gyoza,bao,kimchi,bibimbap,tteokbokki,fried rice,noodles=noodle,spring rolls=spring roll,dim sum,udon,soba,mochi,onigiri,tempura,peking duck,kimbap,tom yum,miso soup,teriyaki,bulgogi,wonton,tuna=ton balığı,swordfish=kılıç balığı,sea bass=levrek,sea bream=çipura,cod,halibut,palamut,lüfer,turbot=kalkan,kebab=kebap,iskender,adana kebap,urfa kebap,cağ kebabı,beyti,şiş,steak,ribeye,t bone,tomahawk,sirloin,filet mignon,antrikot,bonfile,biftek",
+w:{d:"sushi|midye|pizzabite",s:"sarma|dolma|pizza|manti|yaglama|doner",r:"kebab|kebap|steak|ramen|noodle|dumpling"}},
+{q:"A city Ellie wants to visit?",f:"Ellie has always wanted to eat coconut and play ukulele in Hawaii, ever since she was a baby.",
+k:"honolulu",p:"ankara,berlin,paris,new york city=new york=nyc,adana,brussels=brüssel=brüssels=brüksel=bruxelles,siena,florence=firenze=floransa",
+d:"zurich=zürich,batman,bursa,istanbul,algiers=alger,oran,constantine,annaba,blida,batna,djelfa,setif,sidi bel abbes,biskra,tebessa,tlemcen,bejaia,tiaret,skikda,chlef,bechar,ghardaia,ouargla,tamanrasset,mostaganem,medea,jijel,adrar",
+r:"bitlis,salt lake city,st petersburg=saint petersburg,los angeles,chicago,houston,phoenix,philadelphia,san antonio,san diego,dallas,jacksonville,austin,fort worth,san jose,columbus,charlotte,indianapolis,san francisco,seattle,denver,oklahoma city,nashville,washington dc=washington,el paso,las vegas,boston,portland,detroit,miami,atlanta",
+s:"marseille,lyon,toulouse,nice,nantes,montpellier,strasbourg,bordeaux,lille,rennes,reims,toulon,grenoble,dijon,angers,nimes,cannes,avignon,annecy,colmar,metz,nancy,rouen,caen,tours,orleans,brest,le havre,saint etienne,amiens,limoges,perpignan,biarritz,versailles,amsterdam,rotterdam,the hague=den haag,utrecht,eindhoven,groningen,tilburg,almere,breda,nijmegen,haarlem,arnhem,maastricht,delft,leiden,venlo,enschede,zwolle,amersfoort,dordrecht,alkmaar,hamburg,munich=münchen,cologne=köln,frankfurt,stuttgart,düsseldorf,leipzig,dortmund,essen,bremen,dresden,hannover=hanover,nuremberg=nürnberg,duisburg,bochum,wuppertal,bielefeld,bonn,münster,karlsruhe,mannheim,augsburg,wiesbaden,mönchengladbach,gelsenkirchen,aachen,braunschweig,chemnitz,kiel,halle,magdeburg,freiburg,krefeld,mainz,lübeck,erfurt,oberhausen,rostock,kassel,hagen,potsdam,saarbrücken,heidelberg,darmstadt,regensburg,würzburg,ulm,göttingen,trier,koblenz,antwerp=antwerpen,ghent=gent,charleroi,liège,bruges=brugge,namur,leuven,mons,mechelen,aalst,hasselt,kortrijk,ostend,genk,tournai"},
+{q:"A song Ellie loves?",f:"Ellie listens to this song exactly 144 times a year.",hint:"Not on the list? Type: artist - song",
+k:"washing machine heart",p:"unintended,famous last words,under pressure,the end,yakalarsam=yakalarsam tık tık=tık tık",
+s:"helena,teenagers,welcome to the black parade,i'm not okay,na na na,mama,sing,disenchanted,cancer,hysteria,starlight,uprising,supermassive black hole,time is running out,plug in baby,knights of cydonia,madness,psycho,resistance,feeling good,düm tek tek,evlenmeliyiz,prenses,nerdesin aşkım,stir me up,aşk kaç beden giyer,falan filan,nefes bile almadan,prensesin uykusuyum",
+r:"don't speak,just a girl,hella good,it's my life,sunday morning,bad romance,poker face,just dance,alejandro,paparazzi,telephone,born this way,shallow,love story,blank space,shake it off,cruel summer,anti hero,all too well,style,august,cardigan",
+d:"jamie all over,miserable at best,three cheers for five years,unicorn invasion of dundee,hootsforce,firework,roar,dark horse,hot n cold,teenage dream,hips don't lie,whenever wherever,waka waka,she wolf,toxic,oops i did it again,baby one more time,gimme more,womanizer,symphony of destruction,holy wars,tornado of souls,hangar 18,a tout le monde",
+a:{s:"mychemicalromance|mcr|muse|hadise|redd",r:"nodoubt|ladygaga|taylorswift",d:"maydayparade|gloryhammer|katyperry|shakira|britneyspears|megadeth"}},
+{q:"An animal Ellie loves?",k:"maltipoo",p:"cat=kedi,dog=köpek,bird=kuş,jellyfish=denizanası,snail=salyangoz",
+d:"axolotl=axolotyl,maltese=maltese dog=maltese terrier",
+r:"dinosaur,t rex=tyrannosaurus=tyrannosaurus rex,triceratops,velociraptor,stegosaurus,brachiosaurus,diplodocus,spinosaurus,ankylosaurus,iguanodon,allosaurus,parasaurolophus",
+s:"persian,siamese,maine coon,british shorthair,scottish fold,ragdoll,bengal,sphynx,turkish angora,van cat,birman,russian blue,norwegian forest,abyssinian,golden retriever,labrador,german shepherd,poodle,bulldog,french bulldog,husky,beagle,pomeranian,chihuahua,dachshund,corgi,shiba inu,akita,samoyed,pug,rottweiler,doberman,boxer,great dane,border collie,kangal,shih tzu,yorkshire terrier,cocker spaniel,dalmatian,chow chow,cavapoo,raccoon,crab eating raccoon,cozumel raccoon,giant african snail,garden snail,apple snail",
+w:{d:"maltese|axolot",r:"saur|raptor|ceratops",s:"cat$|dog$|snail|raccoon|terrier|retriever|shepherd|spaniel|hound"}},
+{q:"A brand Ellie loves?",k:"brandy melville=brandy",
+p:"zara,zara home,pull and bear=pull&bear,massimo dutti,bershka,stradivarius,oysho,lefties,uterqüe,haribo,l'oreal paris=loreal,elvive,revitalift,infallible,garnier,maybelline,nyx,essie",
+s:"estee lauder,clinique,mac,bobbi brown,la mer,jo malone,aveda,tom ford,the ordinary,too faced,smashbox,le labo,origins,h&m=h and m",
+r:"ja!=ja,little caesars=little ceasars,chanel,saint laurent=ysl=yves saint laurent,tiffany and co=tiffany=tiffany&co",
+d:"vivienne westwood,lancome,apple"}];
+const n=s=>s.toLowerCase().replace(/ı/g,"i").replace(/&/g,"and").normalize("NFD").replace(/[^a-z0-9]/g,"");
+const has=(l,a)=>l&&l.split(",").some(e=>e.split("=").some(x=>n(x)==a));
+function grade(q,v){let a=n(v),art;
+for(const t in q.a||{}){const m=a.match(RegExp(q.a[t]));if(m){art=t;a=a.replace(m[0],"");break}}
+for(const t of"kpdsr")if(has(q[t],a))return t;
+if(art)return a.length>1?art:null;
+for(const t of"dsr")if(q.w&&q.w[t]&&RegExp(q.w[t]).test(a))return t}
+let i,res,left,tm;const $=id=>document.getElementById(id),show=h=>$("m").innerHTML="<h1>ellirionmaiden.io</h1>"+h;
+function home(){clearInterval(tm);show(`<p>How well do you know Ellie?<br>5 questions, 25 seconds each. The rarer your answer, the deeper you dive.</p><button onclick="start()">Begin descent 🤿</button>`)}
+function start(){i=0;res=[];ask()}
+function ask(){const q=Q[i];document.body.style.setProperty("--a",["#127c96","#10628a","#104877","#15305f","#1b1b4b"][i]);
+show(`<small>Question ${i+1} / 5</small><h2>${q.q}</h2><div id="bar"></div><form id="f"><input id="x" autocomplete="off" placeholder="Your answer"><button>Dive</button></form><p id="e"><small>${q.hint||""}</small></p>`);
+$("x").focus();const end=Date.now()+25000;tm=setInterval(()=>{left=end-Date.now();$("bar").style.width=Math.max(0,left/250)+"%";if(left<=0)done("",null)},100);
+$("f").onsubmit=e=>{e.preventDefault();const v=$("x").value.trim(),t=grade(q,v);t?done(v,t):$("e").textContent="Not on Ellie’s list. Try another!"}}
+const esc=s=>s.replace(/</g,"&lt;");
+function done(v,t){clearInterval(tm);const q=Q[i],pts=t?T[t][1]:0;res.push({v,t,pts});
+show(`<h2>${t?T[t][0]:"⏰ Time’s up"}</h2><p>${esc(v)}</p><div class="big">+${pts*10} m</div>${t=="k"&&q.f?`<li>💗 Krillion fact: ${q.f}</li>`:""}<button onclick="++i<5?ask():finish()">${i<4?"Next question":"See my dive"}</button>`)}
+function finish(){const s=res.reduce((a,r)=>a+r.pts,0),txt=`ellirionmaiden.io 🤿 ${s*10} m ${res.map(r=>r.t?T[r.t][0].split(" ")[0]:"❌").join("")}`+(location.protocol.startsWith("http")?" "+location.href:"");
+show(`<div class="big">${s*10} m</div><p>${s} / 500 points</p><ul>${Q.map((q,j)=>`<li><b>${q.q}</b><br>You: ${esc(res[j].v)||"–"}<br>🦐 ${q.k.split("=")[0]}${q.f?`<br><small>${q.f}</small>`:""}</li>`).join("")}</ul><button id="c">Copy my result</button><button onclick="home()">Play again</button>`);
+$("c").onclick=()=>navigator.clipboard.writeText(txt).then(()=>$("c").textContent="Copied!",()=>prompt("Copy this:",txt))}
+home();
+</script></body></html>
